@@ -1,0 +1,131 @@
+.journal-inside {
+    padding: 22px;
+    background: #e8d8c4;
+}
+
+.inside-paper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    padding: 45px 55px;
+    overflow: hidden;
+    background: radial-gradient(ellipse at 15% 15%, #fffaf0, transparent 55%), linear-gradient(135deg, #fff9ed, #f4e8d7);
+    box-shadow: inset 0 0 35px #a88a6c22;
+}
+
+.inside-frame {
+    position: absolute;
+    inset: 20px;
+    border: 1px solid #c9a77f;
+    pointer-events: none;
+}
+
+.inside-frame::after {
+    content: "";
+    position: absolute;
+    inset: 7px;
+    border: 1px solid #ddc7a7;
+}
+
+.letter-content {
+    position: relative;
+    z-index: 2;
+    width: min(100%, 540px);
+    margin: 0 auto;
+    padding-top: 35px;
+    text-align: center;
+    color: #634e5b;
+}
+
+.letter-decoration {
+    color: #a982a2;
+    font-size: 22px;
+    letter-spacing: 5px;
+}
+
+.letter-label {
+    margin: 18px 0 22px;
+    color: #a17d8c;
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: 700;
+}
+
+.letter-content h2 {
+    margin: 0 0 16px;
+    font: italic 500 clamp(29px, 3vw, 39px) 'Playfair Display', serif;
+    color: #76536b;
+}
+
+.letter-divider {
+    margin: 15px 0 22px;
+    color: #b58c70;
+    font-size: 22px;
+}
+
+.letter-content>p:not(.letter-label):not(.letter-signature) {
+    font: 17px/1.85 'Playfair Display', serif;
+    margin: 0 auto 17px;
+    max-width: 500px;
+}
+
+.letter-content .letter-emphasis {
+    color: #946477;
+    font-style: italic;
+}
+
+.letter-signature {
+    margin-top: 25px;
+    color: #8b647d;
+    font: italic 19px/1.6 'Caveat', cursive;
+}
+
+.paper-flower {
+    position: absolute;
+    right: 8%;
+    bottom: 12%;
+    color: #c39b9c;
+    font-size: 42px;
+    opacity: .65;
+}
+
+.paper-footer {
+    position: absolute;
+    bottom: 34px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    color: #aa8a83;
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+@media(max-width: 700px) {
+    .journal-inside {
+        padding: 12px;
+    }
+    .inside-paper {
+        padding: 25px 20px;
+    }
+    .inside-frame {
+        inset: 12px;
+    }
+    .letter-content {
+        padding-top: 24px;
+    }
+    .letter-content>p:not(.letter-label):not(.letter-signature) {
+        font-size: 14px;
+        line-height: 1.6;
+    }
+    .letter-label {
+        font-size: 9px;
+    }
+    .letter-signature {
+        font-size: 16px;
+        margin-top: 15px;
+    }
+    .paper-footer {
+        bottom: 20px;
+        font-size: 7px;
+    }
+}

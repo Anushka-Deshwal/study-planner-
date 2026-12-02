@@ -1,0 +1,610 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "DM Sans", sans-serif;
+    overflow: hidden;
+}
+
+.landing-scene {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    background: radial-gradient(ellipse at 80% 15%, #f1d6c0, transparent 45%), linear-gradient(125deg, #b99a9c, #e5c7b3, #c29b91);
+}
+
+.background-decoration {
+    position: absolute;
+    color: #fff0d6;
+    opacity: .4;
+    font-size: 130px;
+}
+
+.decoration-one {
+    left: 5%;
+    top: 12%;
+    transform: rotate(-20deg);
+}
+
+.decoration-two {
+    right: 6%;
+    bottom: 10%;
+    transform: rotate(20deg);
+}
+
+
+/* DIARY */
+
+.diary {
+    width: min(760px, 82vw);
+    height: min(780px, 84vh);
+    min-height: 540px;
+    position: relative;
+    perspective: 1800px;
+    z-index: 2;
+}
+
+.diary-pages {
+    position: absolute;
+    inset: 8px -9px -9px 10px;
+    background: repeating-linear-gradient( to bottom, #f7e8d3 0px, #f7e8d3 3px, #c7ad91 4px, #f7e8d3 5px);
+    border-radius: 10px 18px 18px 10px;
+    box-shadow: 8px 12px 20px #47313b55;
+}
+
+
+/* FRONT COVER */
+
+.diary-cover {
+    position: absolute;
+    inset: 0;
+    border-radius: 12px 22px 22px 12px;
+    overflow: hidden;
+    transform-origin: left center;
+    transition: transform 1.6s cubic-bezier(.65, 0, .35, 1);
+    background: radial-gradient(ellipse at 30% 15%, #95778b, transparent 55%), linear-gradient(130deg, #795b77, #60445f 65%, #50374f);
+    box-shadow: inset 7px 0 15px #39263c88, 0 25px 55px #44303e66;
+    z-index: 5;
+}
+
+.gold-frame {
+    position: absolute;
+    inset: 18px;
+    border: 1px solid #dfbb83;
+    border-radius: 8px;
+    pointer-events: none;
+}
+
+.gold-frame::after {
+    content: "";
+    position: absolute;
+    inset: 9px;
+    border: 1px solid #dfbb8377;
+}
+
+
+/* TOP LABEL */
+
+.cover-top-label {
+    position: absolute;
+    top: 9%;
+    width: 100%;
+    text-align: center;
+    color: #eacb99;
+    font-size: 10px;
+    letter-spacing: 4px;
+}
+
+
+/* TITLE IS ABOVE THE SEAL */
+
+.cover-heading {
+    position: absolute;
+    z-index: 8;
+    top: 23%;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    color: #f2d4a0;
+}
+
+.cover-heading h1 {
+    font-family: "Playfair Display", serif;
+    font-size: clamp(48px, 7vw, 78px);
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-shadow: 0 4px 8px #30203388;
+    margin: 8px 0;
+}
+
+.cover-heading p {
+    font-family: "Playfair Display", serif;
+    font-size: 20px;
+    font-style: italic;
+}
+
+.tiny-star {
+    font-size: 22px;
+}
+
+.title-decoration {
+    display: block;
+    margin-top: 14px;
+    color: #dfb77f;
+    font-size: 15px;
+}
+
+
+/* STAMP */
+
+.stamp {
+    position: absolute;
+    top: 8%;
+    right: 11%;
+    z-index: 7;
+    width: 83px;
+    height: 112px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    background: #f1dfbd;
+    border: 5px dotted #c8a77e;
+    transform: rotate(7deg);
+    color: #805c69;
+    box-shadow: 0 5px 12px #2e1c2b55;
+}
+
+.stamp span {
+    font-size: 28px;
+}
+
+.stamp small {
+    text-align: center;
+    font-size: 11px;
+    line-height: 1.3;
+}
+
+
+/* DECORATIONS */
+
+.cover-ornament {
+    position: absolute;
+    z-index: 2;
+    color: #dbb27c;
+    font-size: 90px;
+}
+
+.ornament-left {
+    top: 31%;
+    left: 6%;
+}
+
+.ornament-right {
+    top: 31%;
+    right: 6%;
+    transform: scaleX(-1);
+}
+
+
+/* GOLD STRINGS */
+
+.cord {
+    position: absolute;
+    z-index: 3;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: linear-gradient( to bottom, #f2d5a0, #a77a4c, #f0d09a);
+    box-shadow: 0 3px 5px #281c2d66;
+}
+
+.cord-one {
+    top: 64%;
+}
+
+.cord-two {
+    top: 65%;
+    transform: rotate(1deg);
+}
+
+
+/* WAX SEAL */
+
+.wax-seal {
+    position: absolute;
+    z-index: 6;
+    top: 65%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 116px;
+    height: 116px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: radial-gradient(circle at 35% 25%, #d96c75, #992c47 65%, #591d35);
+    box-shadow: inset 0 0 0 7px #b7495d, inset 0 0 0 11px #74243e, 0 8px 15px #27142177;
+}
+
+.wax-seal span {
+    width: 72%;
+    height: 72%;
+    border: 2px solid #e6b58d;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: #f5d7a5;
+    font: 56px "Playfair Display";
+}
+
+.wax-seal small {
+    position: absolute;
+    top: 27px;
+    right: 29px;
+    color: #f5d7a5;
+}
+
+
+/* TAG */
+
+.journal-tag {
+    position: absolute;
+    z-index: 4;
+    right: 9%;
+    top: 68%;
+    width: 118px;
+    height: 125px;
+    display: grid;
+    place-content: center;
+    text-align: center;
+    background: linear-gradient(140deg, #f6e4c2, #d8b78b);
+    color: #75565b;
+    font: italic 17px/1.5 "Playfair Display";
+    transform: rotate(-7deg);
+    box-shadow: 0 6px 13px #291d2c55;
+}
+
+.cover-year {
+    position: absolute;
+    z-index: 4;
+    bottom: 16%;
+    width: 100%;
+    text-align: center;
+    color: #f0d09b;
+    font: 18px "Playfair Display";
+    letter-spacing: 5px;
+}
+
+
+/* CLICKABLE OPEN BUTTON */
+
+.open-button {
+    position: absolute;
+    z-index: 20;
+    bottom: 4%;
+    left: 50%;
+    transform: translateX(-50%);
+    min-width: 245px;
+    padding: 14px 22px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    background: #f1dfc1;
+    color: #62465d;
+    border: 1px solid #e4c38f;
+    border-radius: 30px;
+    font: 600 15px "DM Sans";
+    cursor: pointer;
+    box-shadow: 0 6px 15px #26182e66;
+    pointer-events: auto;
+}
+
+.open-button:hover {
+    background: #fff0d5;
+    box-shadow: 0 9px 20px #26182e77;
+}
+
+.open-arrow {
+    font-size: 22px;
+}
+
+
+/* INNER PAGE */
+
+.inside-page {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    padding: 24px;
+    background: repeating-linear-gradient( 0deg, #f7ebd8 0px, #f7ebd8 30px, #ead9c1 31px);
+    border-radius: 8px 18px 18px 8px;
+    box-shadow: inset 0 0 25px #a7866644;
+}
+
+.inside-border {
+    position: relative;
+    height: 100%;
+    border: 1px solid #c6a77e;
+    padding: 35px 45px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.inside-flower {
+    font-size: 42px;
+    color: #a57b85;
+    margin-bottom: 12px;
+}
+
+.letter-label {
+    color: #a17e73;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.inside-border h2 {
+    color: #76566d;
+    font: italic 37px "Playfair Display";
+    margin: 17px 0;
+}
+
+.inside-border p {
+    max-width: 520px;
+    color: #695354;
+    font: 16px/1.8 "Playfair Display";
+    margin: 10px 0;
+}
+
+.inside-border .quote-ending {
+    font-style: italic;
+    color: #875d76;
+    font-size: 18px;
+}
+
+.letter-signature {
+    color: #76566d;
+    font: italic 15px "Playfair Display";
+    margin-top: 15px;
+}
+
+.letter-signature strong {
+    display: block;
+    font-size: 18px;
+    margin-top: 7px;
+}
+
+#enterDashboard {
+    margin-top: 24px;
+    border: 0;
+    border-radius: 25px;
+    background: #765b80;
+    color: white;
+    padding: 13px 24px;
+    font: 600 14px "DM Sans";
+    cursor: pointer;
+}
+
+#enterDashboard:hover {
+    background: #604568;
+}
+
+.page-number {
+    position: absolute;
+    bottom: 8px;
+    right: 12px;
+    color: #a17e73;
+    font: italic 14px "Playfair Display";
+}
+
+
+/* OPEN ANIMATION */
+
+.diary.open .diary-cover {
+    transform: rotateY(-155deg);
+    pointer-events: none;
+}
+
+.diary.open .inside-page {
+    z-index: 4;
+}
+
+.bottom-caption {
+    position: absolute;
+    bottom: 18px;
+    color: #fff4e8;
+    font: italic 16px "Playfair Display";
+    letter-spacing: 1px;
+}
+
+
+/* RESPONSIVE */
+
+@media(max-width: 650px) {
+    .diary {
+        width: 91vw;
+        height: 76vh;
+        min-height: 480px;
+    }
+    .cover-heading {
+        top: 25%;
+    }
+    .cover-heading h1 {
+        font-size: 44px;
+    }
+    .stamp {
+        width: 60px;
+        height: 85px;
+        right: 7%;
+    }
+    .wax-seal {
+        width: 90px;
+        height: 90px;
+    }
+    .wax-seal span {
+        font-size: 43px;
+    }
+    .journal-tag {
+        width: 85px;
+        height: 95px;
+        font-size: 12px;
+        right: 5%;
+    }
+    .inside-page {
+        padding: 12px;
+    }
+    .inside-border {
+        padding: 15px;
+    }
+    .inside-border h2 {
+        font-size: 27px;
+    }
+    .inside-border p {
+        font-size: 12px;
+        line-height: 1.6;
+    }
+    .inside-border .quote-ending {
+        font-size: 14px;
+    }
+    .letter-signature {
+        font-size: 12px;
+    }
+    .letter-signature strong {
+        font-size: 14px;
+    }
+    #enterDashboard {
+        margin-top: 12px;
+        font-size: 12px;
+    }
+    .open-button {
+        min-width: 210px;
+        font-size: 13px;
+    }
+}
+
+
+/* StudySync saved-data feedback and progress */
+
+.progress-circle {
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+    background: conic-gradient( #a78bbd var(--progress), #eee5f0 0deg);
+    display: grid;
+    place-items: center;
+    margin: 20px auto;
+}
+
+.progress-circle-inner {
+    width: 135px;
+    height: 135px;
+    border-radius: 50%;
+    background: #fffaf5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.progress-circle-inner strong {
+    font-size: 30px;
+    color: #514064;
+}
+
+.progress-circle-inner small {
+    color: #806d87;
+}
+
+.quick-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.days-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 12px 0;
+}
+
+.panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.achievement {
+    text-align: center;
+}
+
+.achievement-icon {
+    font-size: 42px;
+    margin: 12px;
+}
+
+.achievement.locked {
+    opacity: 0.65;
+}
+
+.achievement.unlocked {
+    border: 1px solid #c9ad79;
+}
+
+.toast {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 9999;
+    background: #493758;
+    color: #fffaf5;
+    padding: 13px 22px;
+    border-radius: 12px;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(10px);
+    transition: 0.25s ease;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.study-celebration {
+    position: fixed;
+    top: 20%;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+    font-size: 45px;
+    pointer-events: none;
+    animation: studyCelebrate 1.5s ease forwards;
+}
+
+@keyframes studyCelebrate {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, 20px) scale(0.5);
+    }
+    30% {
+        opacity: 1;
+        transform: translate(-50%, 0) scale(1.2);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -70px) scale(1);
+    }
+}

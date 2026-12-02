@@ -1,0 +1,789 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    overflow: hidden;
+    font-family: 'DM Sans', sans-serif;
+}
+
+.scene {
+    width: 100%;
+    height: 100vh;
+    min-height: 600px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(ellipse at 75% 30%, #e8c4a9, transparent 50%), linear-gradient(120deg, #a98c88, #d4b29b 55%, #b99380);
+}
+
+
+/* BACKGROUND BOOKS */
+
+.background-books {
+    position: absolute;
+    left: -3%;
+    top: 7%;
+    width: 42%;
+    height: 35%;
+    transform: rotate(-10deg);
+}
+
+.book {
+    position: absolute;
+    width: 100%;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    padding-left: 45px;
+    color: #d9a96d;
+    font: italic 28px 'Playfair Display', serif;
+    background: linear-gradient(90deg, #392737, #563b4b);
+    box-shadow: 0 12px 20px #39252b55;
+}
+
+.book-one {
+    top: 0;
+}
+
+.book-two {
+    top: 110px;
+    background: linear-gradient(90deg, #493244, #634353);
+}
+
+
+/* DESK DECORATIONS */
+
+.flower {
+    position: absolute;
+    color: #f4dbb5;
+    font-size: 75px;
+    opacity: .9;
+}
+
+.flower-one {
+    left: 5%;
+    top: 42%;
+}
+
+.flower-two {
+    left: 13%;
+    top: 33%;
+    font-size: 55px;
+}
+
+.flower-three {
+    left: 7%;
+    bottom: 10%;
+    font-size: 45px;
+}
+
+.sparkle {
+    position: absolute;
+    color: #d7a75e;
+    font-size: 35px;
+}
+
+.sparkle-one {
+    right: 9%;
+    top: 35%;
+}
+
+.sparkle-two {
+    right: 15%;
+    bottom: 17%;
+}
+
+
+/* DIARY BODY */
+
+.diary-wrapper {
+    position: relative;
+    z-index: 2;
+    width: min(64vw, 1180px);
+    height: min(90vh, 850px);
+    min-width: 600px;
+    min-height: 500px;
+    perspective: 1800px;
+    transform: rotate(-1deg);
+    transition: transform .8s ease;
+}
+
+.diary-pages {
+    position: absolute;
+    bottom: -9px;
+    left: 2%;
+    width: 96%;
+    height: 24px;
+    border-radius: 0 0 12px 12px;
+    background: repeating-linear-gradient( to bottom, #f1dfc5 0px, #f1dfc5 3px, #c7a889 4px, #f1dfc5 5px);
+    box-shadow: 0 9px 15px #37232c44;
+}
+
+
+/* LEATHER COVER */
+
+.diary-cover {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: 13px 23px 24px 13px;
+    background: repeating-linear-gradient( 0deg, transparent 0px, transparent 10px, #ffffff0b 11px, #ffffff0b 12px), radial-gradient( ellipse at 25% 20%, #916d80, transparent 48%), linear-gradient( 120deg, #79586e, #65445e 55%, #55394e);
+    box-shadow: inset 8px 0 15px #39263d55, inset -5px 0 15px #ffffff14, 0 25px 45px #38252c66;
+    transform-origin: left center;
+    transition: transform 1.5s cubic-bezier(.65, 0, .35, 1);
+}
+
+
+/* GOLDEN BORDERS */
+
+.cover-border {
+    position: absolute;
+    inset: 3.5%;
+    border: 1px solid #d2a76d;
+    border-radius: 7px;
+    box-shadow: inset 0 0 0 10px transparent, 0 0 0 1px #e8c78a33;
+}
+
+.cover-border::after {
+    content: "";
+    position: absolute;
+    inset: 11px;
+    border: 1px solid #d4ae7c77;
+}
+
+
+/* FLOWER ORNAMENTS */
+
+.cover-flower {
+    position: absolute;
+    color: #d9af7b;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(65px, 9vw, 110px);
+    opacity: .85;
+}
+
+.flower-decoration-one {
+    top: 18%;
+    left: 8%;
+    transform: rotate(20deg);
+}
+
+.flower-decoration-two {
+    bottom: 17%;
+    left: 9%;
+    transform: rotate(190deg);
+}
+
+
+/* STAMP */
+
+.stamp {
+    position: absolute;
+    top: 6%;
+    right: 12%;
+    width: 115px;
+    height: 145px;
+    background: #f4dfb9;
+    border: 7px dotted #d3b78f;
+    transform: rotate(-7deg);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: #705052;
+    box-shadow: 0 6px 12px #34222a33;
+}
+
+.stamp span {
+    font-size: 34px;
+}
+
+.stamp small {
+    text-align: center;
+    font: 18px/1.25 'Playfair Display', serif;
+}
+
+
+/* TITLE */
+
+.cover-title {
+    position: absolute;
+    top: 32%;
+    width: 100%;
+    text-align: center;
+    color: #efc88b;
+}
+
+.cover-title>span {
+    font-size: 10px;
+    letter-spacing: .3em;
+}
+
+.cover-title h1 {
+    margin-top: 15px;
+    font: 500 clamp(48px, 6vw, 85px) 'Playfair Display', serif;
+    text-shadow: 0 3px 5px #3b2639;
+}
+
+.cover-title p {
+    font: italic 21px 'Playfair Display', serif;
+    margin-top: 5px;
+}
+
+
+/* STAR */
+
+.cover-star {
+    position: absolute;
+    top: 26%;
+    left: 49%;
+    color: #f3ce89;
+    font-size: 29px;
+}
+
+
+/* TWINE */
+
+.twine {
+    position: absolute;
+    left: -2%;
+    width: 104%;
+    height: 7px;
+    background: linear-gradient( to bottom, #f0d4a0, #a98250, #e6c28a);
+    box-shadow: 0 3px 4px #33202b66;
+}
+
+.twine-one {
+    top: 49%;
+    transform: rotate(-2deg);
+}
+
+.twine-two {
+    top: 51%;
+    transform: rotate(1.5deg);
+}
+
+
+/* WAX SEAL */
+
+.wax-seal {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 155px;
+    height: 155px;
+    transform: translate(-50%, -50%);
+    border-radius: 46% 52% 48% 50%;
+    background: radial-gradient(circle at 35% 25%, #d15b68, #8d263b 65%, #541b30);
+    box-shadow: inset 0 0 0 8px #a83e50, inset 0 0 0 13px #712238, 0 9px 15px #29131f77;
+    display: grid;
+    place-items: center;
+    z-index: 3;
+}
+
+.wax-inner {
+    width: 76%;
+    height: 76%;
+    border: 3px solid #e1a18c;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: #f7d7a2;
+    font: 65px 'Playfair Display', serif;
+    position: relative;
+}
+
+.wax-inner span {
+    position: absolute;
+    top: 17px;
+    right: 14px;
+    font-size: 15px;
+}
+
+
+/* JOURNAL TAG */
+
+.journal-tag {
+    position: absolute;
+    right: 9%;
+    top: 60%;
+    width: 190px;
+    height: 185px;
+    background: linear-gradient(145deg, #f5deb3, #e6c99b);
+    clip-path: polygon(0 12%, 100% 0, 100% 100%, 12% 100%);
+    transform: rotate(-8deg);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: #634b48;
+    font: italic 22px/1.45 'Playfair Display', serif;
+    box-shadow: 0 8px 12px #38242d33;
+}
+
+.journal-tag span {
+    font-size: 23px;
+}
+
+
+/* YEAR */
+
+.academic-year {
+    position: absolute;
+    bottom: 17%;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    color: #f0c78b;
+    font: 500 21px 'Playfair Display', serif;
+    letter-spacing: .25em;
+}
+
+
+/* BOTTOM TEXT */
+
+.cover-bottom {
+    position: absolute;
+    bottom: 5%;
+    width: 100%;
+    text-align: center;
+    color: #fff0dc;
+    font: italic 23px 'Playfair Display', serif;
+}
+
+
+/* OPEN BUTTON */
+
+.open-button {
+    position: absolute;
+    z-index: 5;
+    bottom: 2%;
+    padding: 12px 24px;
+    border: 1px solid #f1d4a7;
+    border-radius: 30px;
+    background: #593e56;
+    color: #fff0df;
+    font: 13px 'DM Sans', sans-serif;
+    cursor: pointer;
+}
+
+
+/* INSIDE SPREAD */
+
+.inside-spread {
+    position: absolute;
+    z-index: 6;
+    width: min(1050px, 90vw);
+    height: min(700px, 84vh);
+    top: 50%;
+    left: 50%;
+    display: grid;
+    grid-template-columns: .75fr 1.25fr;
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, -45%) scale(.9);
+    transition: all .9s ease;
+    box-shadow: 0 25px 45px #38252c55;
+}
+
+.inside-left,
+.inside-right {
+    position: relative;
+    padding: 45px;
+    background: #f0e2cc;
+    color: #694f50;
+}
+
+.inside-left {
+    border-right: 2px solid #d0b697;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.left-decoration {
+    font-size: 100px;
+    color: #b28b79;
+}
+
+.inside-left p {
+    font: italic 22px/1.5 'Playfair Display', serif;
+    text-align: center;
+}
+
+.inside-left span {
+    position: absolute;
+    bottom: 25px;
+    color: #a58b70;
+}
+
+.inside-right {
+    text-align: center;
+    padding: 50px 65px;
+}
+
+.letter-symbol {
+    color: #a98770;
+    font-size: 20px;
+    margin-bottom: 14px;
+}
+
+.letter-label {
+    font-size: 10px;
+    letter-spacing: .25em;
+    color: #a17c69;
+}
+
+.inside-right h2 {
+    margin: 16px 0;
+    color: #805c70;
+    font: italic 38px 'Playfair Display', serif;
+}
+
+.letter-star {
+    color: #bd9675;
+    margin-bottom: 18px;
+}
+
+.inside-right>p {
+    font: 16px/1.8 'Playfair Display', serif;
+    margin-bottom: 18px;
+    color: #685451;
+}
+
+.inside-right .highlight-quote {
+    color: #875c72;
+    font-style: italic;
+}
+
+.signature {
+    margin-top: 24px;
+    font: italic 15px 'Playfair Display', serif;
+}
+
+.signature strong {
+    display: block;
+    margin-top: 8px;
+    font-size: 19px;
+    color: #805c70;
+}
+
+.letter-footer {
+    position: absolute;
+    bottom: 24px;
+    left: 45px;
+    right: 45px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 9px;
+    letter-spacing: .2em;
+    color: #a58b6c;
+}
+
+.continue-button {
+    position: absolute;
+    bottom: -22px;
+    right: 35px;
+    border: none;
+    border-radius: 30px;
+    padding: 13px 23px;
+    background: #795d7e;
+    color: white;
+    cursor: pointer;
+}
+
+
+/* OPEN ANIMATION */
+
+.scene.is-open .diary-cover {
+    transform: rotateY(-145deg);
+}
+
+.scene.is-open .open-button {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.scene.is-open .inside-spread {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+
+/* RESPONSIVE */
+
+@media(max-width: 800px) {
+    .diary-wrapper {
+        width: 88vw;
+        height: 76vh;
+        min-width: 0;
+    }
+    .stamp {
+        width: 75px;
+        height: 95px;
+    }
+    .wax-seal {
+        width: 105px;
+        height: 105px;
+    }
+    .journal-tag {
+        width: 125px;
+        height: 130px;
+        font-size: 15px;
+    }
+    .inside-spread {
+        grid-template-columns: .3fr 1fr;
+        width: 94vw;
+        height: 82vh;
+    }
+    .inside-left {
+        padding: 10px;
+    }
+    .inside-left p {
+        font-size: 13px;
+    }
+    .left-decoration {
+        font-size: 45px;
+    }
+    .inside-right {
+        padding: 30px 18px;
+    }
+    .inside-right h2 {
+        font-size: 27px;
+    }
+    .inside-right>p {
+        font-size: 12px;
+        line-height: 1.6;
+    }
+    .signature {
+        font-size: 12px;
+    }
+    .signature strong {
+        font-size: 14px;
+    }
+    .letter-footer {
+        left: 20px;
+        right: 20px;
+        bottom: 15px;
+    }
+}
+
+
+/* ==================================
+   STUDYSYNC DIARY - ALIGNMENT FIX
+================================== */
+
+
+/* Background less cluttered */
+
+.background-books {
+    left: -12%;
+    top: 4%;
+    width: 35%;
+    opacity: 0.65;
+}
+
+.flower-one {
+    left: 3%;
+    top: 48%;
+    font-size: 55px;
+}
+
+.flower-two {
+    left: 12%;
+    top: 35%;
+    font-size: 38px;
+}
+
+.flower-three {
+    left: 5%;
+    bottom: 8%;
+    font-size: 35px;
+}
+
+
+/* Diary size and position */
+
+.diary-wrapper {
+    width: min(61vw, 1080px);
+    height: min(79vh, 760px);
+    min-width: 620px;
+    min-height: 480px;
+    transform: rotate(-0.5deg);
+}
+
+
+/* Keep title clear */
+
+.cover-title {
+    top: 27%;
+}
+
+.cover-title h1 {
+    font-size: clamp(48px, 5.2vw, 72px);
+    margin-top: 18px;
+}
+
+.cover-title p {
+    font-size: 19px;
+}
+
+
+/* Twine lower than title */
+
+.twine-one {
+    top: 55%;
+    transform: rotate(-1deg);
+}
+
+.twine-two {
+    top: 57%;
+    transform: rotate(1deg);
+}
+
+
+/* Wax seal below title */
+
+.wax-seal {
+    top: 56%;
+    width: 125px;
+    height: 125px;
+}
+
+
+/* Stamp */
+
+.stamp {
+    top: 7%;
+    right: 10%;
+    width: 100px;
+    height: 125px;
+}
+
+
+/* Academic journal tag */
+
+.journal-tag {
+    top: 64%;
+    right: 7%;
+    width: 145px;
+    height: 145px;
+    clip-path: none;
+    border-radius: 3px;
+    font-size: 17px;
+    line-height: 1.5;
+    padding: 12px;
+    text-align: center;
+    transform: rotate(-7deg);
+}
+
+
+/* Academic year */
+
+.academic-year {
+    bottom: 13%;
+    font-size: 17px;
+}
+
+
+/* Cover bottom text */
+
+.cover-bottom {
+    bottom: 4%;
+    font-size: 19px;
+}
+
+
+/* Open button must remain visible */
+
+.open-button {
+    position: absolute;
+    z-index: 20;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: block;
+    opacity: 1;
+    visibility: visible;
+    padding: 14px 30px;
+    background: #65475f;
+    color: #fff3e3;
+    border: 1px solid #e8c58e;
+    border-radius: 35px;
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow: 0 5px 15px #3e283a55;
+}
+
+
+/* Diary open state */
+
+.scene.is-open .open-button {
+    opacity: 0;
+    visibility: hidden;
+}
+
+
+/* Inside quote alignment */
+
+.inside-spread {
+    width: min(1000px, 88vw);
+    height: min(650px, 80vh);
+}
+
+.inside-left {
+    padding: 30px;
+}
+
+.inside-right {
+    padding: 45px 55px;
+}
+
+.inside-right>p {
+    max-width: 540px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+
+/* Smaller screens */
+
+@media(max-width: 800px) {
+    .diary-wrapper {
+        width: 90vw;
+        height: 72vh;
+        min-width: 0;
+    }
+    .cover-title {
+        top: 30%;
+    }
+    .cover-title h1 {
+        font-size: 42px;
+    }
+    .wax-seal {
+        width: 90px;
+        height: 90px;
+    }
+    .journal-tag {
+        width: 105px;
+        height: 110px;
+        font-size: 13px;
+    }
+    .stamp {
+        width: 65px;
+        height: 85px;
+    }
+    .cover-bottom {
+        font-size: 14px;
+    }
+    .open-button {
+        bottom: 12px;
+    }
+}
