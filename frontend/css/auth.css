@@ -1,0 +1,134 @@
+:root {
+    color-scheme: light;
+    font-family: "DM Sans", "Segoe UI", sans-serif;
+    color: #382d3d;
+    background: #f8f3f8;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background:
+        radial-gradient(circle at 15% 15%, #f5dfe9 0, transparent 35%),
+        radial-gradient(circle at 85% 85%, #e8e1f4 0, transparent 35%),
+        #f8f3f8;
+}
+
+.auth-shell {
+    width: min(100%, 440px);
+    padding: 36px;
+    border: 1px solid #eadfea;
+    border-radius: 24px;
+    background: rgba(255, 255, 255, .94);
+    box-shadow: 0 24px 70px rgba(65, 43, 74, .12);
+}
+
+.auth-brand {
+    color: #714b78;
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.auth-shell h1 {
+    margin: 28px 0 8px;
+    font-size: clamp(1.7rem, 5vw, 2.2rem);
+}
+
+.auth-intro {
+    margin: 0 0 22px;
+    color: #726978;
+}
+
+.auth-shell form,
+.auth-shell label {
+    display: grid;
+    gap: 10px;
+}
+
+.auth-shell form {
+    gap: 18px;
+}
+
+.auth-shell label span {
+    font-size: .92rem;
+    font-weight: 600;
+}
+
+.auth-shell input {
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 12px;
+    border: 1px solid #d9cbdc;
+    border-radius: 10px;
+    color: inherit;
+    font: inherit;
+}
+
+.auth-shell input:focus-visible,
+.auth-shell button:focus-visible,
+.auth-brand:focus-visible {
+    outline: 3px solid #b894c6;
+    outline-offset: 2px;
+}
+
+.auth-shell form button {
+    min-height: 48px;
+    border: 0;
+    border-radius: 12px;
+    background: #714b78;
+    color: white;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.auth-shell form button:disabled {
+    cursor: wait;
+    opacity: .7;
+}
+
+.auth-message {
+    min-height: 1.4em;
+    color: #526b55;
+}
+
+.auth-message.error {
+    color: #a52c3b;
+}
+
+.auth-toggle {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    margin: 22px 0 0;
+    color: #726978;
+}
+
+.auth-toggle button {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #714b78;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 480px) {
+    .auth-shell {
+        padding: 26px 20px;
+    }
+}

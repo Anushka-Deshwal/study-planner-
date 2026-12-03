@@ -57,7 +57,7 @@
             <div class="item-info">
               <strong>${esc(task.title)}</strong>
               <p>${esc(subjectName(data, task.subjectId))}</p>
-              <small>${esc(task.dueDate || "No due date")}</small>
+              <small>${esc(task.dueDate || "No date")}${task.time ? ` · ${esc(task.time)}` : ""}</small>
             </div>
 
             <div class="item-actions">
@@ -86,7 +86,7 @@
           <div class="item">
             <div class="item-info">
               <strong>${esc(subject.name)}</strong>
-              <p>${esc(subject.description || "Your learning space")}</p>
+              <p>${esc(subject.priority || "medium")} priority</p>
             </div>
             <button type="button" data-action="delete-subject"
               data-id="${esc(subject.id)}">Delete</button>
@@ -94,6 +94,68 @@
         `).join("")}
       </div>
     `;
+  };
+
+  const topicRows = (topics, data) => {
+    if (!topics || !topics.length) {
+      return empty("Add a study topic to start building your plan.");
+    }
+
+    return `
+      <div class="item-list">
+        ${topics.map(topic => `
+          <div class="item">
+            <div class="item-info">
+              <strong>${esc(topic.name)}</strong>
+              <p>${esc(subjectName(data, topic.subjectId))} · ${esc(topic.estimatedMinutes)} min · ${esc(topic.difficulty)}</p>
+              <small>${esc(topic.deadline || "No deadline")}</small>
+            </div>
+            <button type="button" data-action="delete-topic"
+              data-id="${esc(topic.id)}" title="Delete topic">Delete</button>
+          </div>
+        `).join("")}
+      </div>
+    `;
+  };
+
+  const availabilityFields = availability => {
+    const saved = availability || [];
+    const selectedDays = new Set(saved.map(item => item.day_of_week));
+    const first = saved[0] || {};
+    return `
+    <form data-form="availability">
+      <fieldset class="availability-days">
+        <legend>Study days</legend>
+        ${["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"].map(day => `
+          <label><input type="checkbox" name="days" value="${day}"
+            ${selectedDays.has(day) ? "checked" : ""}> ${day[0].toUpperCase() + day.slice(1)}</label>
+        `).join("")}
+      </fieldset>
+      <div class="form-grid">
+        <label class="form-field"><span>Start time</span>
+          <input type="time" name="start_time" value="${esc(first.start_time ? first.start_time.slice(0, 5) : "")}" required>
+        </label>
+        <label class="form-field"><span>End time</span>
+          <input type="time" name="end_time" value="${esc(first.end_time ? first.end_time.slice(0, 5) : "")}" required>
+        </label>
+        <label class="form-field"><span>Break between sessions (minutes)</span>
+          <input type="number" name="break_minutes" min="0" max="120" step="1"
+            value="${esc(first.break_minutes ?? 10)}" required>
+        </label>
+      </div>
+      <p class="helper-text">Saving replaces your weekly availability with the selected days and this time window.</p>
+      <button class="btn" type="submit">Save weekly availability</button>
+    </form>
+  `;
+  };
+
+  const defaultWeekStart = () => {
+    const date = new Date();
+    date.setDate(date.getDate() + 7 - ((date.getDay() + 6) % 7));
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+    return `${year}-${month}-${day}`;
   };
 
   const deadlineRows = deadlines => {
@@ -128,6 +190,7 @@
     <label class="form-field">
       <span>${esc(label)}</span>
       <input type="${esc(type)}" name="${esc(name)}"
+        ${type === "number" ? 'min="1" max="10080" step="1"' : ""}
         ${required ? "required" : ""}>
     </label>
   `;
@@ -454,7 +517,14 @@
           ${panel("Add a Subject", `
             <form data-form="subject">
               ${formField("Subject Name", "name")}
-              ${formField("Description", "description", "text", false)}
+              <label class="form-field">
+                <span>Priority</span>
+                <select name="priority">
+                  <option value="medium">Medium</option>
+                  <option value="high">High</option>
+                  <option value="low">Low</option>
+                </select>
+              </label>
               <button class="btn" type="submit">＋ Add Subject</button>
             </form>
           `)}
@@ -476,48 +546,76 @@
 
           ${panel("Create a Study Task", `
             <form data-form="task">
-              ${formField("Task Name", "title")}
+              ${formField("Topic Name", "title")}
               <label class="form-field">
                 <span>Subject</span>
-                <select name="subjectId">${subjectOptions(data.subjects)}</select>
+                <select name="subjectId" required>${subjectOptions(data.subjects)}</select>
               </label>
-              ${formField("Due Date", "dueDate", "date", false)}
-              <button class="btn" type="submit">＋ Add Task</button>
+              ${formField("Estimated study time (minutes)", "estimatedMinutes", "number")}
+              <label class="form-field">
+                <span>Difficulty</span>
+                <select name="difficulty">
+                  <option value="medium">Medium</option>
+                  <option value="easy">Easy</option>
+                  <option value="hard">Hard</option>
+                </select>
+              </label>
+              ${formField("Deadline", "dueDate", "date", false)}
+              <button class="btn" type="submit">＋ Add Topic</button>
             </form>
           `)}
 
-          ${panel("My Study Tasks", taskRows(data.tasks, data))}
+          ${panel("My Topics", topicRows(data.topics, data))}
+
+          ${panel("Weekly Availability", availabilityFields(data.availability))}
+
+          <p class="helper-text">
+            Study sessions are created from your topics and availability on the Weekly Plan page.
+          </p>
         </div>
       `;
     },
 
     // AI PLANNER
     "ai-planner"(data) {
-      const pending = (data.tasks || []).filter(
-        task => task.status !== "completed"
-      );
-
       return `
         <div class="page-content">
           <header class="page-header">
-            <span class="section-kicker">YOUR SMART STUDY COMPANION</span>
-            <h1>AI Study Planner <span>✧</span></h1>
-            <p>Organise your pending tasks into a study plan.</p>
+            <span class="section-kicker">BASED ON YOUR TOPICS AND AVAILABILITY</span>
+            <h1>Weekly Study Plan <span>✧</span></h1>
+            <p>Build and review your study schedule for the week.</p>
           </header>
 
           ${panel("Create Your Study Plan", `
-            <div class="feature-banner">
-              <div class="feature-symbol">✦</div>
-              <div>
-                <h3>Your personal study assistant</h3>
-                <p>Generate a demo plan from your pending tasks.</p>
-              </div>
-            </div>
-            ${button("Generate Study Plan", "generate-plan")}
-            <p class="helper-text">Demo mode: no real AI service is connected.</p>
+            <p>Build a weekly schedule from your topics, deadlines and saved availability.</p>
+            <form data-form="generate-plan">
+              <label class="form-field">
+                <span>Monday of the week</span>
+                <input type="date" name="week_start" value="${defaultWeekStart()}" required>
+              </label>
+              <label class="checkbox-field">
+                <input type="checkbox" name="replace_existing">
+                <span>Archive and replace an existing plan for this week</span>
+              </label>
+              <button class="btn" type="submit">Generate weekly plan</button>
+            </form>
           `)}
 
-          ${panel("Pending Tasks", taskRows(pending, data))}
+          ${panel("Scheduled Study Sessions", taskRows(data.tasks, data))}
+          ${panel("Saved Weekly Plans", `
+            ${data.schedules.length ? `
+              <div class="item-list">
+                ${data.schedules.map(schedule => `
+                  <div class="item">
+                    <div class="item-info">
+                      <strong>Week of ${esc(schedule.weekStart)}</strong>
+                      <p>${esc(schedule.status)}</p>
+                    </div>
+                  </div>
+                `).join("")}
+              </div>
+            ` : empty("No weekly plans generated yet.")}
+          `)}
         </div>
       `;
     },
@@ -568,18 +666,11 @@
           <header class="page-header">
             <span class="section-kicker">STAY ONE STEP AHEAD</span>
             <h1>Deadlines <span>✧</span></h1>
-            <p>Keep track of assignments, exams and submissions.</p>
+            <p>Deadlines are attached to study topics and used by the schedule generator.</p>
           </header>
 
-          ${panel("Add a Deadline", `
-            <form data-form="deadline">
-              ${formField("Deadline Name", "title")}
-              ${formField("Due Date", "date", "date")}
-              <button class="btn" type="submit">＋ Save Deadline</button>
-            </form>
-          `)}
-
           ${panel("Upcoming Deadlines", deadlineRows(data.deadlines))}
+          <p class="helper-text"><a href="planner.html">Add or change a topic deadline in Study Planner →</a></p>
         </div>
       `;
     },
@@ -636,7 +727,7 @@
           ${panel("Personal Details", `
             <form data-form="profile">
               ${formField("Your Name", "name")}
-              ${formField("Email Address", "email", "email", false)}
+              ${formField("Email Address", "email", "email")}
               <button class="btn" type="submit">Save Profile</button>
             </form>
           `)}
@@ -709,7 +800,7 @@
           `)}
 
           ${panel("Your Data", `
-            <p>Your study data is saved locally in this browser.</p>
+            <p>Your study records are stored in your account. Appearance preferences stay on this device.</p>
             ${button("Export My Data", "export-data")}
           `)}
         </div>

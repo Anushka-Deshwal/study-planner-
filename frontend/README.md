@@ -16,6 +16,13 @@ StudySync is a browser-based academic journal and study planner. It brings study
 
 ## Run locally
 
-Open `index.html` in a modern browser. Select **Open your journal**, then **Enter my study space** to get to the dashboard.
+The frontend uses the Study Planner API; it no longer saves account study records only in browser storage. Start and initialize the backend using `backend/README.md`, then in a second terminal run:
 
-No build step or package installation is required.
+```powershell
+cd "C:\Users\Anushka\Desktop\study planner\frontend"
+py -m http.server 5500 --bind 127.0.0.1
+```
+
+Open `http://127.0.0.1:5500` in a browser. The frontend calls `http://127.0.0.1:8000` by default; change `js/config.js` when using a different HTTPS API host. The backend's `FRONTEND_ORIGINS` setting must contain the exact origin serving this page. Do not open the HTML file directly or expose the development servers to the internet.
+
+No frontend packages or build step are required. Login tokens are kept in tab-scoped session storage; appearance preferences remain local to the browser. Data from the earlier local-only demo is not automatically merged into an account.

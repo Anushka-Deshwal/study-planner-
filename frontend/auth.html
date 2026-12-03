@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="no-referrer">
+    <title>Sign in | StudySync</title>
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+
+<body>
+    <main class="auth-shell">
+        <a class="auth-brand" href="index.html">✦ StudySync</a>
+        <h1 id="authTitle">Welcome back</h1>
+        <p class="auth-intro">Sign in to sync your study plan securely.</p>
+        <p class="auth-message" id="authMessage" role="status" aria-live="polite"></p>
+
+        <form id="loginForm">
+            <label>
+                <span>Email address</span>
+                <input type="email" name="email" autocomplete="username" maxlength="150" required>
+            </label>
+            <label>
+                <span>Password</span>
+                <input type="password" name="password" autocomplete="current-password" maxlength="128" required>
+            </label>
+            <button type="submit">Sign in</button>
+        </form>
+
+        <form id="registerForm" hidden>
+            <label>
+                <span>Your name</span>
+                <input type="text" name="name" autocomplete="name" maxlength="150" required>
+            </label>
+            <label>
+                <span>Email address</span>
+                <input type="email" name="email" autocomplete="email" maxlength="150" required>
+            </label>
+            <label>
+                <span>Password (at least 8 characters)</span>
+                <input type="password" name="password" autocomplete="new-password" minlength="8" maxlength="128" required>
+            </label>
+            <button type="submit">Create account</button>
+        </form>
+
+        <p class="auth-toggle">
+            <span id="authToggleText">New to StudySync?</span>
+            <button type="button" id="authToggle">Create an account</button>
+        </p>
+    </main>
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+
+</html>
