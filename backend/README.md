@@ -53,7 +53,31 @@ For local tests, `DATABASE_URL=sqlite:///./study_planner_test.db` can be used in
 4. Set one or more non-overlapping weekly availability windows with `PUT /planner/availability`.
 5. Generate a Monday-starting week with `POST /planner/generate`, for example `{"week_start":"2026-12-07"}`.
 6. View schedules and tasks through `/planner/schedules` and `/tasks/`; update task progress with `PATCH /tasks/{task_id}` and `{"status":"completed"}`.
+7. Create standalone checklist tasks through `POST /quick-tasks/`; list them at `GET /quick-tasks/`, update their status at `PATCH /quick-tasks/{task_id}`, and delete them at `DELETE /quick-tasks/{task_id}`.
 
 Users can access only their own records. Passwords are stored as salted PBKDF2 hashes; bearer tokens are signed and expire after 24 hours. Schedule generation is deterministic and uses no external AI service.
 
 For production, serve the frontend and API behind HTTPS, configure the exact frontend origin in `FRONTEND_ORIGINS`, keep `.env` private, rotate the signing secret when needed, and apply request-rate limits to registration and login at the hosting proxy. The development servers are not intended to be exposed directly to the internet.
+
+## Deploy both frontend and API on Railway
+
+The project-root `Dockerfile` serves the static frontend and FastAPI app from one Railway service. In production the frontend calls the API on the same origin. The container starts with a non-root user, initializes missing tables with SQLAlchemy `create_all`, listens on Railway's injected `PORT`, and provides `/health` for the database-aware health check.
+
+1. Push this project to a GitHub repository from your own account, then create a Railway project and deploy that repository as a service. Railway will detect the root `Dockerfile`.
+2. Add a Railway MySQL database service. Keep it private; the web service uses Railway's internal database host.
+3. In the web service Variables, map these values to the MySQL service (replace `MySQL` with the exact database service name if you named it differently):
+
+   ```text
+   DB_HOST=${{MySQL.MYSQLHOST}}
+   DB_PORT=${{MySQL.MYSQLPORT}}
+   DB_NAME=${{MySQL.MYSQLDATABASE}}
+   DB_USER=${{MySQL.MYSQLUSER}}
+   DB_PASSWORD=${{MySQL.MYSQLPASSWORD}}
+   ```
+
+4. Create `AUTH_SECRET_KEY` as a Railway service variable. Generate a value locally with `python -c "import secrets; print(secrets.token_urlsafe(48))"` and paste it into Railway's variable UI. Never commit the value or add it to the Docker build.
+5. Set the service health check path to `/health`, deploy, then use Railway's **Generate Domain** action. The resulting HTTPS domain serves the app; `/docs` serves the API documentation.
+
+Railway's MySQL and variable setup instructions: [MySQL database](https://docs.railway.com/databases/mysql), [variables and references](https://docs.railway.com/variables), [Dockerfiles](https://docs.railway.com/builds/dockerfiles), and [health checks](https://docs.railway.com/deployments/healthchecks).
+
+`create_all` creates missing tables but does not migrate existing columns. Use a migration tool before making future live schema changes. The Docker ignore rules exclude local `.env`, virtualenvs, and database files from the build context.

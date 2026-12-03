@@ -17,6 +17,7 @@
         subjects: [],
         topics: [],
         tasks: [],
+        quickTasks: [],
         deadlines: [],
         availability: [],
         schedules: [],
@@ -144,8 +145,9 @@
                 request(`/subjects/${subject.subject_id}/topics`)
             )
         );
-        const [tasks, schedules, availability] = await Promise.all([
+        const [tasks, quickTasks, schedules, availability] = await Promise.all([
             request("/tasks/"),
+            request("/quick-tasks/"),
             request("/planner/schedules"),
             request("/planner/availability")
         ]);
@@ -176,6 +178,15 @@
             subjects: normalizedSubjects,
             topics,
             tasks: tasks.map(mapTask),
+            quickTasks: quickTasks.map(task => ({
+                id: `quick-${task.quick_task_id}`,
+                title: task.title,
+                subjectId: "",
+                dueDate: task.due_date,
+                time: "",
+                status: task.status,
+                completedAt: task.completed_at
+            })),
             deadlines: topics
                 .filter(topic => topic.deadline)
                 .map(topic => ({
@@ -322,11 +333,28 @@
         },
 
         getTasks() {
-            return clone(data.tasks);
+            return clone([...data.tasks, ...data.quickTasks]);
+        },
+
+        async createQuickTask(task) {
+            await request("/quick-tasks/", {
+                method: "POST",
+                body: JSON.stringify({
+                    title: task.title,
+                    due_date: task.dueDate || null
+                })
+            });
+            return reload();
         },
 
         async updateTaskStatus(id, status) {
-            await request(`/tasks/${encodeURIComponent(id)}`, {
+            const quickTaskId = String(id).startsWith("quick-") ?
+                String(id).slice("quick-".length) :
+                null;
+            const endpoint = quickTaskId === null ?
+                `/tasks/${encodeURIComponent(id)}` :
+                `/quick-tasks/${encodeURIComponent(quickTaskId)}`;
+            await request(endpoint, {
                 method: "PATCH",
                 body: JSON.stringify({ status })
             });
@@ -334,7 +362,13 @@
         },
 
         async deleteTask(id) {
-            await request(`/tasks/${encodeURIComponent(id)}`, {
+            const quickTaskId = String(id).startsWith("quick-") ?
+                String(id).slice("quick-".length) :
+                null;
+            const endpoint = quickTaskId === null ?
+                `/tasks/${encodeURIComponent(id)}` :
+                `/quick-tasks/${encodeURIComponent(quickTaskId)}`;
+            await request(endpoint, {
                 method: "DELETE"
             });
             return reload();
@@ -373,15 +407,16 @@
         },
 
         getProgress() {
-            const completed = data.tasks.filter(
+            const tasks = [...data.tasks, ...data.quickTasks];
+            const completed = tasks.filter(
                 task => task.status === "completed"
             ).length;
             return {
-                total: data.tasks.length,
+                total: tasks.length,
                 completed,
-                pending: data.tasks.length - completed,
-                percentage: data.tasks.length
-                    ? Math.round((completed / data.tasks.length) * 100)
+                pending: tasks.length - completed,
+                percentage: tasks.length
+                    ? Math.round((completed / tasks.length) * 100)
                     : 0
             };
         },

@@ -1,10 +1,15 @@
 
 import os
+from pathlib import Path
 
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
+from sqlalchemy import text
+from sqlalchemy.exc import SQLAlchemyError
 
-from routes import users, subjects, tasks, planner
+from database import engine
+from routes import users, subjects, tasks, planner, quick_tasks
 
 frontend_origins = [
     origin.strip()
@@ -30,13 +35,37 @@ app.add_middleware(
 )
 
 
-@app.get("/")
-def home():
-    return {"message": "Study Planner Backend is running!"}
+@app.middleware("http")
+async def revalidate_frontend_assets(request, call_next):
+    response = await call_next(request)
+    if Path(request.url.path).suffix in {".html", ".js", ".css"}:
+        response.headers["Cache-Control"] = "no-cache, must-revalidate"
+    return response
+
+
+@app.get("/health")
+def health():
+    try:
+        with engine.connect() as connection:
+            connection.execute(text("SELECT 1"))
+    except SQLAlchemyError as error:
+        raise HTTPException(
+            status_code=503,
+            detail="Database connection is unavailable.",
+        ) from error
+    return {"status": "ok"}
 
 
 app.include_router(users.router)
 app.include_router(subjects.router)
 app.include_router(tasks.router)
 app.include_router(planner.router)
+app.include_router(quick_tasks.router)
+
+frontend_directory = Path(__file__).resolve().parent.parent / "frontend"
+app.mount(
+    "/",
+    StaticFiles(directory=frontend_directory, html=True),
+    name="frontend",
+)
 

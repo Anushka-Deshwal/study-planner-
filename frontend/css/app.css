@@ -811,6 +811,25 @@ button {
     gap: 6px;
 }
 
+.task-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    cursor: pointer;
+}
+
+.task-status-checkbox {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: #76549a;
+    cursor: pointer;
+}
+
+.task-status-checkbox:disabled {
+    cursor: wait;
+}
+
 .item-actions button,
 .item>button {
     border: 0;
@@ -1019,6 +1038,33 @@ button {
 .helper-text {
     color: var(--muted);
     font-size: 13px;
+}
+
+.planner-workflow-note {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--lavender-light);
+}
+
+.planner-workflow-note p {
+    flex: 1 1 320px;
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.planner-workflow-note a {
+    color: var(--purple);
+    font-weight: 700;
+    white-space: nowrap;
 }
 
 

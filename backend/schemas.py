@@ -218,6 +218,33 @@ class TaskStatusUpdate(APIModel):
     status: Literal["pending", "completed", "missed"]
 
 
+class QuickTaskCreate(APIModel):
+    title: str = Field(min_length=1, max_length=150)
+    due_date: date | None = None
+
+    @field_validator("title")
+    @classmethod
+    def clean_title(cls, value: str) -> str:
+        value = value.strip()
+        if not value:
+            raise ValueError("Task name must not be blank.")
+        return value
+
+
+class QuickTaskStatusUpdate(APIModel):
+    status: Literal["pending", "completed"]
+
+
+class QuickTaskRead(APIModel):
+    quick_task_id: int
+    user_id: int
+    title: str
+    due_date: date | None = None
+    status: Literal["pending", "completed"]
+    completed_at: datetime | None = None
+    created_at: datetime | None = None
+
+
 class TaskRead(APIModel):
     task_id: int
     schedule_id: int

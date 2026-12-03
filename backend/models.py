@@ -22,6 +22,9 @@ class User(Base):
     subjects = relationship("Subject", back_populates="user", cascade="all, delete-orphan")
     availability = relationship("Availability", back_populates="user", cascade="all, delete-orphan")
     schedules = relationship("Schedule", back_populates="user", cascade="all, delete-orphan")
+    quick_tasks = relationship(
+        "QuickTask", back_populates="user", cascade="all, delete-orphan"
+    )
 
 
 # 2. SUBJECT MODEL
@@ -99,3 +102,17 @@ class Task(Base):
 
     schedule = relationship("Schedule", back_populates="tasks")
     topic = relationship("Topic", back_populates="tasks")
+
+
+class QuickTask(Base):
+    __tablename__ = "quick_tasks"
+
+    quick_task_id = Column(Integer, primary_key=True, index=True, autoincrement=True)
+    user_id = Column(Integer, ForeignKey("users.user_id", ondelete="CASCADE"), nullable=False)
+    title = Column(String(150), nullable=False)
+    due_date = Column(Date, nullable=True)
+    status = Column(Enum("pending", "completed"), default="pending", nullable=False)
+    completed_at = Column(DateTime, nullable=True)
+    created_at = Column(DateTime, server_default=func.now())
+
+    user = relationship("User", back_populates="quick_tasks")

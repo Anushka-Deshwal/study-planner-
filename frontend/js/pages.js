@@ -45,9 +45,14 @@
             return subject ? subject.name : "General";
         };
 
-        const taskRows = (tasks, data) => {
+        const allTasks = data => [
+          ...(data.tasks || []),
+          ...(data.quickTasks || [])
+        ];
+
+        const taskRows = (tasks, data, emptyMessage) => {
                 if (!tasks || !tasks.length) {
-                    return empty("No tasks here yet. Add your first study task! ✨");
+                    return empty(emptyMessage || "No scheduled study tasks yet.");
                 }
 
                 return `
@@ -61,11 +66,15 @@
             </div>
 
             <div class="item-actions">
+              <label class="task-toggle">
+              <input class="task-status-checkbox" type="checkbox"
+                data-task-status data-id="${esc(task.id)}"
+                ${task.status === "completed" ? "checked" : ""}
+                aria-label="${task.status === "completed" ? "Mark as pending" : "Mark as completed"}: ${esc(task.title)}">
               <span class="status ${task.status === "completed" ? "done" : ""}">
                 ${esc(task.status || "pending")}
               </span>
-              <button type="button" data-action="complete-task"
-                data-id="${esc(task.id)}" title="Complete">✓</button>
+              </label>
               <button type="button" data-action="delete-task"
                 data-id="${esc(task.id)}" title="Delete">×</button>
             </div>
@@ -253,7 +262,7 @@
 
     // DASHBOARD
     dashboard(data) {
-      const tasks = data.tasks || [];
+      const tasks = allTasks(data);
       const subjects = data.subjects || [];
       const deadlines = data.deadlines || [];
 
@@ -423,7 +432,11 @@
             <a href="planner.html" class="text-link">Full planner →</a>
           </div>
 
-          ${taskRows(pending.slice(0, 5), data)}
+          ${taskRows(
+            tasks.slice(0, 5),
+            data,
+            "No scheduled tasks yet. Add a topic and availability in Study Planner, then generate a weekly plan."
+          )}
           <p class="dashboard-search-empty" hidden>No matching tasks found.</p>
         </section>
 
@@ -544,7 +557,29 @@
             <p>Plan your study sessions and stay consistent.</p>
           </header>
 
-          ${panel("Create a Study Task", `
+          <div class="planner-workflow-note">
+            <p>Add a quick task below to get a checkbox immediately. Study topics become scheduled sessions after you save availability and generate a weekly plan.</p>
+            <a href="ai-planner.html">Open Weekly Plan →</a>
+          </div>
+
+          ${panel("Add a Quick Task", `
+            <form data-form="quick-task">
+              ${formField("Task name", "title")}
+              ${formField("Due date", "dueDate", "date", false)}
+              <button class="btn" type="submit">＋ Add Task</button>
+            </form>
+          `)}
+
+          ${panel(
+            "My Tasks",
+            taskRows(
+              data.quickTasks,
+              data,
+              "No quick tasks yet. Add one above and its checkbox will appear here."
+            )
+          )}
+
+          ${panel("Add a Study Topic", `
             <form data-form="task">
               ${formField("Topic Name", "title")}
               <label class="form-field">
@@ -601,7 +636,14 @@
             </form>
           `)}
 
-          ${panel("Scheduled Study Sessions", taskRows(data.tasks, data))}
+          ${panel(
+            "Scheduled Study Sessions",
+            taskRows(
+              data.tasks,
+              data,
+              "No sessions scheduled yet. Add topics and availability in Study Planner, then generate a plan above."
+            )
+          )}
           ${panel("Saved Weekly Plans", `
             ${data.schedules.length ? `
               <div class="item-list">
@@ -622,7 +664,7 @@
 
     // PROGRESS
     progress(data) {
-      const tasks = data.tasks || [];
+      const tasks = allTasks(data);
       const completed = tasks.filter(
         task => task.status === "completed"
       ).length;
@@ -677,7 +719,7 @@
 
     // ACHIEVEMENTS
     achievements(data) {
-      const tasks = data.tasks || [];
+      const tasks = allTasks(data);
       const subjects = data.subjects || [];
 
       const completed = tasks.filter(

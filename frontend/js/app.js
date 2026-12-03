@@ -30,7 +30,6 @@
         ["deadlines", "Deadlines", "⏰", "deadlines.html"],
         ["achievements", "Achievements", "🏆", "achievements.html"],
         ["profile", "My Profile", "🌸", "avatar.html"],
-        ["profile", "Profile", "👤", "profile.html"],
         ["settings", "Settings", "⚙️", "settings.html"]
     ];
 
@@ -138,6 +137,11 @@
                     name: String(values.name || "").trim(),
                     priority: values.priority || "medium"
                 });
+            } else if (type === "quick-task") {
+                await API.createQuickTask({
+                    title: String(values.title || "").trim(),
+                    dueDate: values.dueDate || null
+                });
             } else if (type === "task") {
                 if (!values.subjectId) {
                     alert("Choose a subject for this topic.");
@@ -191,6 +195,23 @@
         }
     });
 
+    app.addEventListener("change", async event => {
+        const checkbox = event.target.closest("[data-task-status]");
+        if (!checkbox) return;
+
+        checkbox.disabled = true;
+        try {
+            await API.updateTaskStatus(
+                checkbox.dataset.id,
+                checkbox.checked ? "completed" : "pending"
+            );
+        } catch (error) {
+            console.error("Could not update task status:", error);
+            alert(error.message || "Task status could not be updated. Please try again.");
+            render();
+        }
+    });
+
     app.addEventListener("click", async event => {
         const button = event.target.closest("[data-action]");
         if (!button) return;
@@ -199,16 +220,6 @@
         const id = button.dataset.id;
         try {
             switch (action) {
-                case "complete-task": {
-                    const task = API.getTasks().find(item => item.id === id);
-                    if (task) {
-                        await API.updateTaskStatus(
-                            id,
-                            task.status === "completed" ? "pending" : "completed"
-                        );
-                    }
-                    break;
-                }
                 case "delete-task":
                     if (confirm("Delete this scheduled study session?")) {
                         await API.deleteTask(id);

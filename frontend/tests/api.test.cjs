@@ -83,6 +83,8 @@ function createApi() {
                     completed_at: null,
                     topic
                 }];
+            } else if (parsedUrl.pathname === "/quick-tasks/") {
+                body = [];
             } else if (parsedUrl.pathname === "/planner/schedules") {
                 body = [];
             } else if (parsedUrl.pathname === "/planner/availability") {
@@ -110,6 +112,35 @@ function createApi() {
     );
     return { API: window.StudySyncAPI, calls, session, preferences };
 }
+
+test("API URL is same-origin when deployed and targets localhost in static dev", () => {
+    const source = fs.readFileSync(
+        path.join(__dirname, "..", "js", "config.js"),
+        "utf8"
+    );
+    const deployedWindow = {
+        location: {
+            hostname: "studysync.example.railway.app",
+            port: "",
+            origin: "https://studysync.example.railway.app"
+        }
+    };
+    vm.runInNewContext(source, { window: deployedWindow });
+    assert.equal(
+        deployedWindow.STUDYSYNC_CONFIG.apiBaseUrl,
+        "https://studysync.example.railway.app"
+    );
+
+    const localWindow = {
+        location: {
+            hostname: "127.0.0.1",
+            port: "5500",
+            origin: "http://127.0.0.1:5500"
+        }
+    };
+    vm.runInNewContext(source, { window: localWindow });
+    assert.equal(localWindow.STUDYSYNC_CONFIG.apiBaseUrl, "http://127.0.0.1:8000");
+});
 
 test("frontend authenticates, maps API data, and uses backend routes", async () => {
     const { API, calls, session, preferences } = createApi();
@@ -151,4 +182,37 @@ test("frontend authenticates, maps API data, and uses backend routes", async () 
     });
     assert.equal(session.get("studysync_access_token"), "mock-access-token");
     assert.equal([...preferences.values()].some(value => value.includes("temporary-password")), false);
+});
+
+test("quick task creation and checkbox actions use the quick-task API", async () => {
+    const { API, calls } = createApi();
+    await API.login("ada@example.com", "temporary-password");
+    await API.createQuickTask({
+        title: "Review notes",
+        dueDate: "2026-12-10"
+    });
+    await API.updateTaskStatus("quick-18", "completed");
+    await API.updateTaskStatus("quick-18", "pending");
+    await API.deleteTask("quick-18");
+
+    const creation = calls.find(
+        call => call.path === "/quick-tasks/" && call.method === "POST"
+    );
+    assert.deepEqual(creation.body, {
+        title: "Review notes",
+        due_date: "2026-12-10"
+    });
+    assert.ok(calls.some(
+        call => call.path === "/quick-tasks/18" &&
+            call.method === "PATCH" &&
+            call.body.status === "completed"
+    ));
+    assert.ok(calls.some(
+        call => call.path === "/quick-tasks/18" &&
+            call.method === "PATCH" &&
+            call.body.status === "pending"
+    ));
+    assert.ok(calls.some(
+        call => call.path === "/quick-tasks/18" && call.method === "DELETE"
+    ));
 });

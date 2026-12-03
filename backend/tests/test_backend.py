@@ -15,6 +15,12 @@ from auth import (
     verify_password,
 )
 from routes.planner import generate_schedule, get_schedule, replace_availability
+from routes.quick_tasks import (
+    create_quick_task,
+    delete_quick_task,
+    list_quick_tasks,
+    update_quick_task_status,
+)
 from routes.subjects import _get_subject, create_subject, create_topic
 from routes.tasks import delete_task, update_task_status
 from routes.users import (
@@ -22,10 +28,12 @@ from routes.users import (
     register_user,
     update_current_user_profile,
 )
-from models import Availability, Base, Schedule, Subject, Task, Topic, User
+from models import Availability, Base, QuickTask, Schedule, Subject, Task, Topic, User
 from schemas import (
     AvailabilityItem,
     GenerateSchedule,
+    QuickTaskCreate,
+    QuickTaskStatusUpdate,
     SubjectCreate,
     SubjectUpdate,
     TaskStatusUpdate,
@@ -98,6 +106,58 @@ class BackendTests(unittest.TestCase):
         with self.assertRaises(HTTPException) as error:
             _get_subject(subject.subject_id, second, self.session)
         self.assertEqual(error.exception.status_code, 404)
+
+    def test_quick_tasks_are_user_scoped_and_can_return_to_pending(self):
+        user = User(name="Ada", email="ada@example.com", password_hash="hash")
+        other_user = User(name="Grace", email="grace@example.com", password_hash="hash")
+        self.session.add_all([user, other_user])
+        self.session.commit()
+
+        task = create_quick_task(
+            QuickTaskCreate(title="  Review notes  "),
+            user,
+            self.session,
+        )
+        self.assertEqual(task.title, "Review notes")
+        self.assertEqual(task.status, "pending")
+        self.assertIsNone(task.completed_at)
+        self.assertEqual([item.quick_task_id for item in list_quick_tasks(user, self.session)],
+                         [task.quick_task_id])
+
+        completed = update_quick_task_status(
+            task.quick_task_id,
+            QuickTaskStatusUpdate(status="completed"),
+            user,
+            self.session,
+        )
+        self.assertEqual(completed.status, "completed")
+        self.assertIsNotNone(completed.completed_at)
+
+        pending = update_quick_task_status(
+            task.quick_task_id,
+            QuickTaskStatusUpdate(status="pending"),
+            user,
+            self.session,
+        )
+        self.assertEqual(pending.status, "pending")
+        self.assertIsNone(pending.completed_at)
+
+        with self.assertRaises(HTTPException) as error:
+            update_quick_task_status(
+                task.quick_task_id,
+                QuickTaskStatusUpdate(status="completed"),
+                other_user,
+                self.session,
+            )
+        self.assertEqual(error.exception.status_code, 404)
+
+        delete_quick_task(task.quick_task_id, user, self.session)
+        self.assertEqual(
+            self.session.query(QuickTask)
+            .filter(QuickTask.quick_task_id == task.quick_task_id)
+            .count(),
+            0,
+        )
 
     def test_account_to_schedule_workflow_and_safe_regeneration(self):
         created_user = register_user(
@@ -189,6 +249,15 @@ class BackendTests(unittest.TestCase):
         )
         self.assertEqual(task.status, "completed")
         self.assertIsNotNone(task.completed_at)
+
+        task = update_task_status(
+            task.task_id,
+            TaskStatusUpdate(status="pending"),
+            user,
+            self.session,
+        )
+        self.assertEqual(task.status, "pending")
+        self.assertIsNone(task.completed_at)
 
         updated_user = update_current_user_profile(
             UserUpdate(name="Ada Lovelace", email="ada.lovelace@example.com"),
